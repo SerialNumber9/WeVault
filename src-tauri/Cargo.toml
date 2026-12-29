@@ -1,0 +1,42 @@
+[package]
+name = "wevault"
+version = "2.0.0"
+description = "WeVault - WeChat 4.x / 3.x / WeCom chat file archiver, FTS5 full-text search, hard-link deduplication & live watcher desktop app"
+authors = ["SerialNumber9"]
+license = "MIT"
+edition = "2021"
+
+[lib]
+name = "wevault_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = ["tray-icon"] }
+tauri-plugin-dialog = "2"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+rusqlite = { version = "0.32", features = ["bundled"] }
+sha2 = "0.10"
+walkdir = "2"
+chrono = { version = "0.4", features = ["serde"] }
+dirs = "5"
+trash = "5"
+uuid = { version = "1", features = ["v4"] }
+rayon = "1.10"
+tokio = { version = "1", features = ["rt-multi-thread", "time", "sync"] }
+zip = { version = "2", default-features = false, features = ["deflate"] }
+quick-xml = "0.37"
+encoding_rs = "0.8"
+lopdf = "0.34"
+base64 = "0.22"
+notify = "7"
+
+[target.'cfg(windows)'.dependencies]
+winreg = "0.52"
+windows-sys = { version = "0.59", features = ["Win32_Foundation", "Win32_Storage_FileSystem"] }
+
+[dev-dependencies]
+tempfile = "3"
