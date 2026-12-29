@@ -122,9 +122,8 @@ export function SettingsView({
     <>
       <div className="page-header">
         <div>
-          <h1 className="page-title">存储路径、归档模板与系统设置</h1>
-          <p className="page-desc">
-            管理微信 4.x / 3.x / 企业微信路径、归档目录结构模板、实时监听、开机自启与定时后台归档。
+          <p className="page-desc" style={{ margin: 0 }}>
+            管理微信 4.x / 3.x / 企业微信自动探测路径、归档目录模板、实时监听、开机自启与定时归档。
           </p>
         </div>
         <div className="header-actions">
@@ -307,55 +306,89 @@ export function SettingsView({
             </select>
           </div>
 
-          <label style={{ display: "flex", alignItems: "center", gap: 8, cursor: "pointer" }}>
-            <input
-              type="checkbox"
-              checked={draft.include_videos}
-              onChange={(e) =>
-                setDraft({ ...draft, include_videos: e.target.checked })
-              }
+          <div
+            className="wx-switch-row"
+            onClick={() =>
+              setDraft({ ...draft, include_videos: !draft.include_videos })
+            }
+          >
+            <div>
+              <div className="wx-switch-text">纳入微信聊天视频</div>
+              <div className="wx-switch-sub">
+                扫描 <code>msg\video</code> / <code>Cache\Video</code>，自动忽略封面图，绝不动数据库和图片
+              </div>
+            </div>
+            <button
+              type="button"
+              role="switch"
+              aria-checked={draft.include_videos}
+              className={`wx-switch ${draft.include_videos ? "checked" : ""}`}
             />
-            <span style={{ fontSize: 13 }}>
-              纳入聊天视频（<code>msg\video</code> / <code>Cache\Video</code>，自动忽略封面图）
-            </span>
-          </label>
+          </div>
 
-          <label style={{ display: "flex", alignItems: "center", gap: 8, cursor: "pointer" }}>
-            <input
-              type="checkbox"
-              checked={draft.enable_content_index}
-              onChange={(e) =>
-                setDraft({ ...draft, enable_content_index: e.target.checked })
-              }
+          <div
+            className="wx-switch-row"
+            onClick={() =>
+              setDraft({
+                ...draft,
+                enable_content_index: !draft.enable_content_index,
+              })
+            }
+          >
+            <div>
+              <div className="wx-switch-text">启用文档正文全文索引（SQLite FTS5）</div>
+              <div className="wx-switch-sub">
+                支持搜索 PDF / Word / Excel / PPT / TXT 内部文字内容
+              </div>
+            </div>
+            <button
+              type="button"
+              role="switch"
+              aria-checked={draft.enable_content_index}
+              className={`wx-switch ${draft.enable_content_index ? "checked" : ""}`}
             />
-            <span style={{ fontSize: 13 }}>
-              启用文档正文全文索引（SQLite FTS5，支持搜 PDF / Word / Excel / PPT / TXT 正文）
-            </span>
-          </label>
+          </div>
 
-          <label style={{ display: "flex", alignItems: "center", gap: 8, cursor: "pointer" }}>
-            <input
-              type="checkbox"
-              checked={draft.clean_empty_dirs}
-              onChange={(e) =>
-                setDraft({ ...draft, clean_empty_dirs: e.target.checked })
-              }
+          <div
+            className="wx-switch-row"
+            onClick={() =>
+              setDraft({ ...draft, clean_empty_dirs: !draft.clean_empty_dirs })
+            }
+          >
+            <div>
+              <div className="wx-switch-text">归档后自动清理空月份目录</div>
+              <div className="wx-switch-sub">
+                仅清理变空的月份子目录，硬保护 <code>file</code> / <code>video</code> 根目录
+              </div>
+            </div>
+            <button
+              type="button"
+              role="switch"
+              aria-checked={draft.clean_empty_dirs}
+              className={`wx-switch ${draft.clean_empty_dirs ? "checked" : ""}`}
             />
-            <span style={{ fontSize: 13 }}>
-              移出归档后自动清理微信内变空的月份子目录（硬保护 <code>file</code>/<code>video</code> 根目录）
-            </span>
-          </label>
+          </div>
 
-          <label style={{ display: "flex", alignItems: "center", gap: 8, cursor: "pointer" }}>
-            <input
-              type="checkbox"
-              checked={draft.auto_scan_on_startup}
-              onChange={(e) =>
-                setDraft({ ...draft, auto_scan_on_startup: e.target.checked })
-              }
+          <div
+            className="wx-switch-row"
+            onClick={() =>
+              setDraft({
+                ...draft,
+                auto_scan_on_startup: !draft.auto_scan_on_startup,
+              })
+            }
+          >
+            <div>
+              <div className="wx-switch-text">启动时自动增量扫描</div>
+              <div className="wx-switch-sub">打开软件后自动同步新增微信与归档文件</div>
+            </div>
+            <button
+              type="button"
+              role="switch"
+              aria-checked={draft.auto_scan_on_startup}
+              className={`wx-switch ${draft.auto_scan_on_startup ? "checked" : ""}`}
             />
-            <span style={{ fontSize: 13 }}>启动时自动增量扫描并刷新文件索引</span>
-          </label>
+          </div>
         </div>
       </div>
 
@@ -405,44 +438,68 @@ export function SettingsView({
           </div>
         </div>
 
-        <label style={{ display: "flex", alignItems: "center", gap: 8, cursor: "pointer" }}>
-          <input
-            type="checkbox"
-            checked={draft.enable_live_watcher}
-            onChange={(e) =>
-              setDraft({ ...draft, enable_live_watcher: e.target.checked })
-            }
+        <div
+          className="wx-switch-row"
+          onClick={() =>
+            setDraft({
+              ...draft,
+              enable_live_watcher: !draft.enable_live_watcher,
+            })
+          }
+        >
+          <div>
+            <div className="wx-switch-text">原生文件系统实时监听</div>
+            <div className="wx-switch-sub">
+              微信新接收文件后自动增量建索引、提取正文并运行打标规则
+            </div>
+          </div>
+          <button
+            type="button"
+            role="switch"
+            aria-checked={draft.enable_live_watcher}
+            className={`wx-switch ${draft.enable_live_watcher ? "checked" : ""}`}
           />
-          <span style={{ fontSize: 13 }}>
-            启用原生文件系统实时监听（微信新接收文件后自动增量建索引、提取正文并运行打标规则）
-          </span>
-        </label>
+        </div>
 
-        <label style={{ display: "flex", alignItems: "center", gap: 8, cursor: "pointer" }}>
-          <input
-            type="checkbox"
-            checked={draft.minimize_to_tray}
-            onChange={(e) =>
-              setDraft({ ...draft, minimize_to_tray: e.target.checked })
-            }
+        <div
+          className="wx-switch-row"
+          onClick={() =>
+            setDraft({ ...draft, minimize_to_tray: !draft.minimize_to_tray })
+          }
+        >
+          <div>
+            <div className="wx-switch-text">关闭主窗口时最小化到系统托盘</div>
+            <div className="wx-switch-sub">
+              继续在后台运行实时监听与定时归档（右键托盘图标可彻底退出）
+            </div>
+          </div>
+          <button
+            type="button"
+            role="switch"
+            aria-checked={draft.minimize_to_tray}
+            className={`wx-switch ${draft.minimize_to_tray ? "checked" : ""}`}
           />
-          <span style={{ fontSize: 13 }}>
-            关闭主窗口时最小化至 Windows 系统托盘继续后台运行（右键托盘可彻底退出）
-          </span>
-        </label>
+        </div>
 
-        <label style={{ display: "flex", alignItems: "center", gap: 8, cursor: "pointer" }}>
-          <input
-            type="checkbox"
-            checked={draft.launch_on_startup}
-            onChange={(e) =>
-              setDraft({ ...draft, launch_on_startup: e.target.checked })
-            }
+        <div
+          className="wx-switch-row"
+          onClick={() =>
+            setDraft({ ...draft, launch_on_startup: !draft.launch_on_startup })
+          }
+        >
+          <div>
+            <div className="wx-switch-text">Windows 开机自启动</div>
+            <div className="wx-switch-sub">
+              开机静默驻留系统托盘，配合定时归档彻底免维护
+            </div>
+          </div>
+          <button
+            type="button"
+            role="switch"
+            aria-checked={draft.launch_on_startup}
+            className={`wx-switch ${draft.launch_on_startup ? "checked" : ""}`}
           />
-          <span style={{ fontSize: 13 }}>
-            Windows 开机自启动（静默驻留系统托盘，配合定时归档彻底免维护）
-          </span>
-        </label>
+        </div>
       </div>
 
       {/* Accounts & Extensibility */}

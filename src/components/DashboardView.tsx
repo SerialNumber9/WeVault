@@ -28,8 +28,6 @@ interface DashboardViewProps {
   stats: DashboardStats | null;
   detection: WeChatDetectionResult | null;
   settings: AppSettings | null;
-  scanning: boolean;
-  onScan: () => void;
   onDataChanged: () => void;
   onNavigate: (tab: NavTab) => void;
   onNotify: (msg: string, type?: "info" | "success" | "error") => void;
@@ -39,8 +37,6 @@ export function DashboardView({
   stats,
   detection,
   settings,
-  scanning,
-  onScan,
   onDataChanged,
   onNavigate,
   onNotify,
@@ -147,9 +143,8 @@ export function DashboardView({
     <>
       <div className="page-header">
         <div>
-          <h1 className="page-title">空间体检与文件总览</h1>
-          <p className="page-desc">
-            统一管理微信 4.x / 3.x / 企业微信聊天文件，自动归档超期大文件、硬链接无损去重与安全缓存瘦身。
+          <p className="page-desc" style={{ margin: 0 }}>
+            自动管理微信 4.x / 3.x 与企业微信本地文件，支持超期移出归档、硬链接无损去重与安全缓存瘦身。
           </p>
         </div>
         <div className="header-actions">
@@ -160,23 +155,19 @@ export function DashboardView({
                 ? "badge-wechat"
                 : "badge-neutral"
             }`}
-            style={{ padding: "5px 10px", cursor: "pointer" }}
+            style={{ padding: "4px 9px", cursor: "pointer" }}
             onClick={() => onNavigate("settings")}
           >
             <Clock size={12} />
             <span>{scheduleLabel()}</span>
           </span>
-          <button className="btn" onClick={onScan} disabled={scanning}>
-            <RefreshCw size={15} className={scanning ? "spin" : ""} />
-            <span>{scanning ? "扫描中..." : "立即扫描"}</span>
-          </button>
           <button
             className="btn btn-primary"
             onClick={() => onNavigate("archive")}
           >
-            <Archive size={15} />
-            <span>执行超期归档</span>
-            <ArrowRight size={14} />
+            <Archive size={14} />
+            <span>一键归档超期文件</span>
+            <ArrowRight size={13} />
           </button>
         </div>
       </div>
@@ -186,7 +177,7 @@ export function DashboardView({
         <div className="stat-card" onClick={() => onNavigate("explorer")}>
           <div className="stat-top">
             <span>微信原目录文件</span>
-            <HardDrive size={16} color="#059669" />
+            <HardDrive size={15} color="#07c160" />
           </div>
           <div className="stat-value">{stats?.wechat_files ?? 0}</div>
           <div className="stat-sub">
@@ -197,9 +188,9 @@ export function DashboardView({
         <div className="stat-card" onClick={() => onNavigate("archive")}>
           <div className="stat-top">
             <span>超期待移出（&gt;{settings?.overdue_days ?? 30}天）</span>
-            <Archive size={16} color="#d97706" />
+            <Archive size={15} color="#fa9d3b" />
           </div>
-          <div className="stat-value" style={{ color: "var(--warning)" }}>
+          <div className="stat-value" style={{ color: "var(--warning-text)" }}>
             {stats?.overdue_files ?? 0}
           </div>
           <div className="stat-sub">
@@ -210,9 +201,9 @@ export function DashboardView({
         <div className="stat-card" onClick={() => onNavigate("explorer")}>
           <div className="stat-top">
             <span>已归档文件库</span>
-            <Search size={16} color="#2563eb" />
+            <Search size={15} color="#576b95" />
           </div>
-          <div className="stat-value" style={{ color: "var(--info)" }}>
+          <div className="stat-value" style={{ color: "var(--wx-blue)" }}>
             {stats?.archived_files ?? 0}
           </div>
           <div className="stat-sub">
@@ -224,9 +215,9 @@ export function DashboardView({
         <div className="stat-card" onClick={() => onNavigate("dedup")}>
           <div className="stat-top">
             <span>可无损去重空间</span>
-            <CopyCheck size={16} color="#8b5cf6" />
+            <CopyCheck size={15} color="#07c160" />
           </div>
-          <div className="stat-value" style={{ color: "#8b5cf6" }}>
+          <div className="stat-value" style={{ color: "var(--accent-text)" }}>
             {formatBytes(stats?.duplicate_reclaimable_size ?? 0)}
           </div>
           <div className="stat-sub">
@@ -248,11 +239,11 @@ export function DashboardView({
             </h2>
             <div style={{ display: "flex", gap: 12, fontSize: 12, color: "var(--text-muted)" }}>
               <span>
-                <span className="legend-dot" style={{ background: "#10b981" }} />
+                <span className="legend-dot" style={{ background: "#07c160" }} />
                 微信内
               </span>
               <span>
-                <span className="legend-dot" style={{ background: "#3b82f6" }} />
+                <span className="legend-dot" style={{ background: "#576b95" }} />
                 已归档
               </span>
             </div>
@@ -306,10 +297,10 @@ export function DashboardView({
                       }}
                     >
                       {archH > 0 && (
-                        <div style={{ height: Math.max(3, archH), background: "#3b82f6" }} />
+                        <div style={{ height: Math.max(3, archH), background: "#576b95" }} />
                       )}
                       {wechatH > 0 && (
-                        <div style={{ height: Math.max(3, wechatH), background: "#10b981" }} />
+                        <div style={{ height: Math.max(3, wechatH), background: "#07c160" }} />
                       )}
                     </div>
                     <span className="num" style={{ fontSize: 10.5, color: "var(--text-secondary)" }}>
@@ -352,8 +343,8 @@ export function DashboardView({
                 cy="66"
                 r="52"
                 fill="none"
-                stroke="#3b82f6"
-                strokeWidth="13"
+                stroke="#576b95"
+                strokeWidth="12"
                 strokeDasharray={`${archivedArc} ${circumference}`}
                 transform="rotate(-90 66 66)"
               />
@@ -362,8 +353,8 @@ export function DashboardView({
                 cy="66"
                 r="52"
                 fill="none"
-                stroke="#f59e0b"
-                strokeWidth="13"
+                stroke="#fa9d3b"
+                strokeWidth="12"
                 strokeDasharray={`${overdueArc} ${circumference}`}
                 strokeDashoffset={-archivedArc}
                 transform="rotate(-90 66 66)"
@@ -373,8 +364,8 @@ export function DashboardView({
                 cy="66"
                 r="52"
                 fill="none"
-                stroke="#10b981"
-                strokeWidth="13"
+                stroke="#07c160"
+                strokeWidth="12"
                 strokeDasharray={`${activeArc} ${circumference}`}
                 strokeDashoffset={-(archivedArc + overdueArc)}
                 transform="rotate(-90 66 66)"
@@ -403,28 +394,28 @@ export function DashboardView({
             <div className="ring-legend">
               <div className="ring-legend-row">
                 <span>
-                  <span className="legend-dot" style={{ background: "#3b82f6" }} />
+                  <span className="legend-dot" style={{ background: "#576b95" }} />
                   已归档文件库
                 </span>
                 <strong className="num">{formatBytes(stats?.archived_size ?? 0)}</strong>
               </div>
               <div className="ring-legend-row">
                 <span>
-                  <span className="legend-dot" style={{ background: "#f59e0b" }} />
+                  <span className="legend-dot" style={{ background: "#fa9d3b" }} />
                   超期待移出 ({overduePct}%)
                 </span>
                 <strong className="num">{formatBytes(stats?.overdue_size ?? 0)}</strong>
               </div>
               <div className="ring-legend-row">
                 <span>
-                  <span className="legend-dot" style={{ background: "#10b981" }} />
+                  <span className="legend-dot" style={{ background: "#07c160" }} />
                   近期活跃微信文件
                 </span>
                 <strong className="num">{formatBytes(activeWechatBytes)}</strong>
               </div>
               <div className="ring-legend-row">
                 <span>
-                  <span className="legend-dot" style={{ background: "#8b5cf6" }} />
+                  <span className="legend-dot" style={{ background: "#fa5151" }} />
                   重复文件可释放
                 </span>
                 <strong className="num" style={{ color: "var(--accent-text)" }}>

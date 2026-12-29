@@ -148,9 +148,8 @@ export function ArchiveView({
     <>
       <div className="page-header">
         <div>
-          <h1 className="page-title">超期文件自动归档</h1>
-          <p className="page-desc">
-            将超过指定天数的微信聊天文件按「类型 / 年月」安全移出至独立归档库，自动写入可移植清单并支持一键回滚。
+          <p className="page-desc" style={{ margin: 0 }}>
+            将超期微信聊天文件按模板安全移出至独立归档库，自动写入清单并支持按批次一键回滚。
           </p>
         </div>
         <div className="header-actions">

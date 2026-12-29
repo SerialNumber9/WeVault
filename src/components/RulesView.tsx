@@ -122,9 +122,8 @@ export function RulesView({ onDataChanged, onNotify }: RulesViewProps) {
     <>
       <div className="page-header">
         <div>
-          <h1 className="page-title">智能来源与自动打标规则</h1>
-          <p className="page-desc">
-            扫描发现新文件时自动按文件名关键词或扩展名识别来源、打上标签，让「按来源与标签检索」开箱即用。
+          <p className="page-desc" style={{ margin: 0 }}>
+            扫描新文件时按文件名关键词或扩展名自动识别来源并打标，让按来源与标签查找开箱即用。
           </p>
         </div>
         <div className="header-actions">
@@ -156,16 +155,18 @@ export function RulesView({ onDataChanged, onNotify }: RulesViewProps) {
               opacity: rule.enabled ? 1 : 0.6,
             }}
           >
-            <div style={{ display: "flex", alignItems: "flex-start", gap: 12, flex: 1 }}>
-              <input
-                type="checkbox"
-                checked={rule.enabled}
-                onChange={() => toggleRule(rule.id)}
-                style={{ marginTop: 4 }}
+            <div style={{ display: "flex", alignItems: "flex-start", gap: 14, flex: 1 }}>
+              <button
+                type="button"
+                role="switch"
+                aria-checked={rule.enabled}
+                className={`wx-switch ${rule.enabled ? "checked" : ""}`}
+                style={{ marginTop: 2 }}
+                onClick={() => toggleRule(rule.id)}
               />
               <div style={{ display: "flex", flexDirection: "column", gap: 6 }}>
                 <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
-                  <Sparkles size={15} color="#059669" />
+                  <Sparkles size={15} color="#07c160" />
                   <strong>{rule.name}</strong>
                   {rule.assign_source_label && (
                     <span className="badge badge-archived">

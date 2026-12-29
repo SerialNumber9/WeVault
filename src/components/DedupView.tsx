@@ -196,9 +196,8 @@ export function DedupView({
     <>
       <div className="page-header">
         <div>
-          <h1 className="page-title">三模式内容去重与安全隔离区</h1>
-          <p className="page-desc">
-            支持 <strong>NTFS/APFS 硬链接无损去重</strong>（释放 100% 重复空间且微信内仍可正常打开转发）、隔离区暂存或移入回收站，内置每组必留 1 份安全锁。
+          <p className="page-desc" style={{ margin: 0 }}>
+            支持 <strong>NTFS/APFS 硬链接无损去重</strong>（释放 100% 重复空间且微信内可正常打开转发）、隔离区暂存或移入回收站。
           </p>
         </div>
         <div className="header-actions">

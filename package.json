@@ -1,7 +1,7 @@
 {
   "name": "wevault",
   "private": true,
-  "version": "2.0.0",
+  "version": "2.1.0",
   "description": "WeVault — 微信 4.x 聊天文件自动归档、多维检索与无损去重管家",
   "type": "module",
   "scripts": {

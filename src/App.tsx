@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState } from "react";
-import { RefreshCw } from "lucide-react";
+import { RefreshCw, Search } from "lucide-react";
 import { api, isTauriEnv } from "./api";
 import { ArchiveView } from "./components/ArchiveView";
 import { CommandPalette } from "./components/CommandPalette";
@@ -17,11 +17,21 @@ import type {
   TaskProgress,
   WeChatDetectionResult,
 } from "./types";
+import { formatDateTime } from "./utils/format";
 
 interface ToastState {
   message: string;
   type: "info" | "success" | "error";
 }
+
+const TAB_TITLES: Record<NavTab, string> = {
+  dashboard: "空间体检与总览",
+  explorer: "微信文件检索",
+  archive: "超期文件归档",
+  dedup: "无损去重与隔离区",
+  rules: "智能打标规则",
+  settings: "路径与设置",
+};
 
 function resolveEffectiveTheme(theme: string | undefined): "light" | "dark" {
   if (theme === "dark") return "dark";
@@ -126,7 +136,6 @@ export default function App() {
     }
   }, [settings, effectiveTheme]);
 
-  // Subscribe to Tauri background progress, tray actions, live watcher & auto-archive events
   useEffect(() => {
     if (!isTauriEnv()) return;
     let active = true;
@@ -182,7 +191,6 @@ export default function App() {
     };
   }, [handleScan, notify, refreshOverview]);
 
-  // Global keyboard shortcuts (Ctrl+K -> Command Palette, F5 -> scan)
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
       if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") {
@@ -197,7 +205,6 @@ export default function App() {
     return () => window.removeEventListener("keydown", onKeyDown);
   }, [scanning, handleScan]);
 
-  // Initial startup load
   useEffect(() => {
     let mounted = true;
     (async () => {
@@ -257,19 +264,61 @@ export default function App() {
         activeTab={activeTab}
         onSelectTab={setActiveTab}
         stats={stats}
-        watcherStatus={watcherStatus}
         scanning={scanning}
-        progress={progress}
         effectiveTheme={effectiveTheme}
         onToggleTheme={handleToggleTheme}
-        onOpenPalette={() => setPaletteOpen(true)}
         onScan={handleScan}
       />
 
       <div className="main-wrap">
+        <header className="wx-topbar">
+          <div className="wx-topbar-left">
+            <span className="wx-topbar-title">{TAB_TITLES[activeTab]}</span>
+            <span className="watcher-chip">
+              <span
+                className={`pulse-dot ${watcherStatus?.active ? "" : "off"}`}
+              />
+              <span>
+                {watcherStatus?.active
+                  ? `实时监听中 · ${watcherStatus.watched_dirs} 目录`
+                  : "监听未开启"}
+              </span>
+            </span>
+            {stats?.last_scan_at && (
+              <span
+                className="num"
+                style={{ fontSize: 11.5, color: "var(--text-muted)" }}
+              >
+                同步于 {formatDateTime(stats.last_scan_at)}
+              </span>
+            )}
+          </div>
+
+          <div className="wx-topbar-right">
+            <button
+              className="wx-search-pill"
+              onClick={() => setPaletteOpen(true)}
+            >
+              <span style={{ display: "inline-flex", alignItems: "center", gap: 6 }}>
+                <Search size={13} />
+                <span>搜索文件、正文或命令</span>
+              </span>
+              <kbd className="palette-kbd">Ctrl K</kbd>
+            </button>
+            <button
+              className="btn btn-sm"
+              onClick={handleScan}
+              disabled={scanning}
+            >
+              <RefreshCw size={13} className={scanning ? "spin" : ""} />
+              <span>{scanning ? "扫描中..." : "刷新"}</span>
+            </button>
+          </div>
+        </header>
+
         {progress && progress.percent < 100 && (
           <div className="progress-banner">
-            <RefreshCw size={14} className="spin" color="#059669" />
+            <RefreshCw size={14} className="spin" color="#07c160" />
             <strong>{progress.phase}</strong>
             <div className="progress-track">
               <div
@@ -289,8 +338,6 @@ export default function App() {
               stats={stats}
               detection={detection}
               settings={settings}
-              scanning={scanning}
-              onScan={handleScan}
               onDataChanged={handleDataChanged}
               onNavigate={setActiveTab}
               onNotify={notify}

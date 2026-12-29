@@ -384,9 +384,8 @@ export function ExplorerView({
     <>
       <div className="page-header">
         <div>
-          <h1 className="page-title">多维文件检索（支持正文全文检索）</h1>
-          <p className="page-desc">
-            支持按文件名、PDF/Word/Excel/PPT/TXT 正文内容、类型、来源（账号/渠道/来源标签）与时间区间极速查找。
+          <p className="page-desc" style={{ margin: 0 }}>
+            支持按文件名、PDF/Word/Excel/PPT/TXT 正文内容、类型、来源与时间区间极速查找。
           </p>
         </div>
         <div className="header-actions">

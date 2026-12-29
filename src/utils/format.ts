@@ -30,23 +30,24 @@ export function formatDate(unixSec: number | null | undefined): string {
   return `${y}-${m}-${day}`;
 }
 
+// Harmonized with WeChat 4.x muted functional accents
 export const CATEGORY_META: Record<
   string,
   { label: string; color: string; bg: string }
 > = {
-  document: { label: "文档", color: "#3b82f6", bg: "rgba(59, 130, 246, 0.13)" },
-  spreadsheet: { label: "表格", color: "#10b981", bg: "rgba(16, 185, 129, 0.13)" },
-  presentation: { label: "演示文稿", color: "#f59e0b", bg: "rgba(245, 158, 11, 0.14)" },
-  archive: { label: "压缩包", color: "#8b5cf6", bg: "rgba(139, 92, 246, 0.14)" },
-  video: { label: "视频", color: "#ec4899", bg: "rgba(236, 72, 153, 0.14)" },
-  image: { label: "图片", color: "#06b6d4", bg: "rgba(6, 182, 212, 0.14)" },
-  audio: { label: "音频", color: "#f97316", bg: "rgba(249, 115, 22, 0.14)" },
+  document: { label: "文档", color: "#576b95", bg: "rgba(87, 107, 149, 0.13)" },
+  spreadsheet: { label: "表格", color: "#07c160", bg: "rgba(7, 193, 96, 0.13)" },
+  presentation: { label: "演示文稿", color: "#fa9d3b", bg: "rgba(250, 157, 59, 0.14)" },
+  archive: { label: "压缩包", color: "#6467f0", bg: "rgba(100, 103, 240, 0.13)" },
+  video: { label: "视频", color: "#fa5151", bg: "rgba(250, 81, 81, 0.13)" },
+  image: { label: "图片", color: "#10aeff", bg: "rgba(16, 174, 255, 0.13)" },
+  audio: { label: "音频", color: "#e67e22", bg: "rgba(230, 126, 34, 0.14)" },
   code_or_installer: {
     label: "代码与安装包",
-    color: "#6366f1",
-    bg: "rgba(99, 102, 241, 0.14)",
+    color: "#3b82f6",
+    bg: "rgba(59, 130, 246, 0.13)",
   },
-  other: { label: "其他", color: "#64748b", bg: "rgba(100, 116, 139, 0.14)" },
+  other: { label: "其他", color: "#8c8c8c", bg: "rgba(140, 140, 140, 0.13)" },
 };
 
 export function getCategoryMeta(key: string) {

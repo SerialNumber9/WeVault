@@ -1,6 +1,6 @@
 [package]
 name = "wevault"
-version = "2.0.0"
+version = "2.1.0"
 description = "WeVault - WeChat 4.x / 3.x / WeCom chat file archiver, FTS5 full-text search, hard-link deduplication & live watcher desktop app"
 authors = ["SerialNumber9"]
 license = "MIT"
